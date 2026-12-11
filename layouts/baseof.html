@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" data-theme="ronin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}ronin — the masterless orchestrator{{ else }}{{ .Title }} · ronin{{ end }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="theme-color" content="#0a0c12">
+  <meta property="og:title" content="ronin — the masterless orchestrator">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <link rel="icon" href="{{ "img/ronin-app-icon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "img/ronin-app-icon.png" | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+  {{ partial "css.html" . }}
+</head>
+<body class="bg-base-100 text-base-content min-h-screen">
+  <div class="grain" aria-hidden="true"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] btn btn-primary btn-sm">Skip to content</a>
+  {{ partial "nav.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

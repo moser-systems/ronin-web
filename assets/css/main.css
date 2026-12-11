@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@source "hugo_stats.json";
+
+@plugin "daisyui" {
+  themes: ronin --default;
+}
+
+/* Yoru: a night of indigo ink, the bone white of the logo, shu red for drama and action, kintsugi gold for detail. */
+@plugin "daisyui/theme" {
+  name: "ronin";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0a0c12;
+  --color-base-200: #10131c;
+  --color-base-300: #1a1e2b;
+  --color-base-content: #e8e6e1;
+  --color-primary: #b3261e;
+  --color-primary-content: #f2efe9;
+  --color-secondary: #c2a36b;
+  --color-secondary-content: #0a0c12;
+  --color-accent: #8fa3c7;
+  --color-accent-content: #0a0c12;
+  --color-neutral: #1a1e2b;
+  --color-neutral-content: #c9c6bf;
+  --color-info: #8fa3c7;
+  --color-info-content: #0a0c12;
+  --color-success: #8fae8b;
+  --color-success-content: #0a0c12;
+  --color-warning: #c2a36b;
+  --color-warning-content: #0a0c12;
+  --color-error: #c8372d;
+  --color-error-content: #e8e6e1;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --color-mist: #8a90a0;
+  --color-gold: #c2a36b;
+  --color-bone: #e8e6e1;
+  --color-shu: #c8372d;
+  --color-akane: #7d1418;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-shu) 55%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-shu);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Atmosphere ---------- */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mist {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mist span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+.mist span:nth-child(1) {
+  width: 60vw;
+  height: 30vw;
+  left: 40%;
+  top: 25%;
+  background: radial-gradient(closest-side, #2b3760, transparent);
+  animation: drift 38s ease-in-out infinite alternate;
+}
+.mist span:nth-child(2) {
+  width: 45vw;
+  height: 22vw;
+  left: -5%;
+  top: 55%;
+  background: radial-gradient(closest-side, #1f2840, transparent);
+  animation: drift 52s ease-in-out infinite alternate-reverse;
+}
+.mist span:nth-child(3) {
+  width: 30vw;
+  height: 30vw;
+  left: 58%;
+  top: 30%;
+  background: radial-gradient(closest-side, rgba(179, 38, 30, 0.22), transparent);
+  animation: drift 64s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate3d(-4%, 0, 0) scale(1); }
+  to   { transform: translate3d(6%, -3%, 0) scale(1.15); }
+}
+
+/* ---------- The ensō: the one orchestrated moment ---------- */
+
+.enso-stroke {
+  stroke-dasharray: 455 503;
+  stroke-dashoffset: 455;
+  animation: brush 2.6s cubic-bezier(0.65, 0, 0.25, 1) 0.3s forwards;
+}
+.enso-glow {
+  opacity: 0;
+  animation: bloom 3s ease-out 2.2s forwards;
+}
+.reveal {
+  opacity: 0;
+  animation: surface 1.4s ease-out forwards;
+}
+.reveal-1 { animation-delay: 1.2s; }
+.reveal-2 { animation-delay: 1.6s; }
+.reveal-3 { animation-delay: 2s; }
+
+@keyframes brush { to { stroke-dashoffset: 0; } }
+@keyframes bloom { to { opacity: 1; } }
+@keyframes surface {
+  from { opacity: 0; filter: blur(6px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.35em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist span { animation: none; }
+  .enso-stroke { animation: none; stroke-dashoffset: 0; }
+  .enso-glow, .reveal { animation: none; opacity: 1; filter: none; }
+}
+
+/* ---------- Typography ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.prose-ronin p + p {
+  margin-top: 1em;
+}
+
+.kanji-mark {
+  font-family: var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-gold);
+  line-height: 1;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-bone) 14%, transparent) 30%, var(--color-shu) 50%, color-mix(in oklab, var(--color-bone) 14%, transparent) 70%, transparent);
+}
+
+.mockup-code {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Red: the blood moon and the seal ---------- */
+
+.blood-moon {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  right: -14%;
+  top: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #c8372d 0%, #8e1a1c 45%, #4a0d12 75%, transparent 76%);
+  box-shadow: 0 0 120px 30px rgba(125, 20, 24, 0.45);
+  filter: blur(0.5px) saturate(1.1);
+  opacity: 0;
+  animation: moonrise 3.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards;
+  mask-image: radial-gradient(circle at 70% 30%, #000 55%, transparent 76%);
+}
+
+@keyframes moonrise {
+  from { opacity: 0; transform: translateY(18%); }
+  to   { opacity: 0.85; transform: translateY(0); }
+}
+
+.hanko {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  padding: 0.3rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #f2efe9;
+  background: var(--color-shu);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #c8372d, inset 0 0 0 3px rgba(242, 239, 233, 0.75);
+  filter: url("#brush");
+  transform: rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blood-moon { animation: none; opacity: 0.85; }
+}

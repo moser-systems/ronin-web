@@ -1,0 +1,15 @@
+<header class="absolute inset-x-0 top-0 z-40">
+  <nav class="navbar mx-auto max-w-6xl px-6 py-5" aria-label="Main">
+    <div class="flex-1">
+      <a href="{{ site.Home.RelPermalink }}" class="flex items-center gap-3 text-bone" aria-label="ronin home">
+        <svg viewBox="0 0 200 200" class="size-7" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="455 48" transform="rotate(-62 100 100)"/></svg>
+        <span class="display text-xl tracking-wide">ronin</span>
+      </a>
+    </div>
+    <ul class="flex items-center gap-1 text-sm text-mist">
+      <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#vows">Principles</a></li>
+      <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#path">Roadmap</a></li>
+      {{ if site.Params.repoPublic }}<li><a class="btn btn-outline btn-sm font-normal border-base-300 hover:border-shu hover:bg-transparent hover:text-bone" href="{{ site.Params.repo }}">Source</a></li>{{ end }}
+    </ul>
+  </nav>
+</header>

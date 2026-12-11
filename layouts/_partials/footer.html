@@ -1,0 +1,22 @@
+<footer class="border-t border-base-300/60">
+  <div class="footer mx-auto max-w-6xl px-6 py-12 text-sm text-mist sm:footer-horizontal">
+    <aside class="max-w-md">
+      <div class="flex items-center gap-3 text-bone">
+        <svg viewBox="0 0 200 200" class="size-6" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="455 48" transform="rotate(-62 100 100)"/></svg>
+        <span class="display text-lg">ronin</span>
+      </div>
+      <p>Apache-2.0. ronin is an independent project and is not affiliated with or endorsed by HashiCorp or IBM. “Nomad” is a trademark of HashiCorp, used here only to describe compatibility.</p>
+    </aside>
+    {{ if site.Params.repoPublic }}
+    <nav aria-label="Project">
+      <h2 class="footer-title text-bone/70 normal-case tracking-normal font-normal">Project</h2>
+      <a class="link link-hover" href="{{ site.Params.repo }}">Source code</a>
+      <a class="link link-hover" href="{{ site.Params.spec }}">Specification</a>
+      <a class="link link-hover" href="{{ site.Params.repo }}/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a class="link link-hover" href="{{ site.Params.repo }}/blob/main/SECURITY.md">Security</a>
+    </nav>
+    {{ else }}
+    <p class="max-w-xs">The repository opens to the public soon.</p>
+    {{ end }}
+  </div>
+</footer>

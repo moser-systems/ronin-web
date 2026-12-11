@@ -1,0 +1,152 @@
+{{ define "main" }}
+
+{{/* ---------- Hero ---------- */}}
+<section class="relative isolate overflow-hidden min-h-[100svh] flex items-center">
+  <div class="mist -z-10" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-28 pb-20 md:grid-cols-[1.1fr_1fr]">
+    <div class="order-2 md:order-1">
+      <p class="reveal reveal-1 badge badge-outline border-gold/40 text-gold/90 font-normal mb-8">{{ site.Params.phase }}</p>
+      <h1 class="reveal reveal-1 display text-5xl sm:text-6xl lg:text-7xl text-bone">The masterless orchestrator.</h1>
+      <p class="reveal reveal-2 mt-8 max-w-[34rem] text-lg text-base-content/75">
+        ronin is a clean-room reimplementation of the Nomad workload orchestrator, written in Rust.
+        It speaks Nomad 2.0 where it counts: the HTTP API, jobspecs, the CLI and the wire between clients and servers.
+      </p>
+      <div class="reveal reveal-3 mt-10 flex flex-wrap items-center gap-3">
+        {{ if site.Params.repoPublic }}
+        <a href="{{ site.Params.spec }}" class="btn btn-primary">Read the specification</a>
+        <a href="{{ site.Params.repo }}" class="btn btn-ghost border-base-300 font-normal">View the source</a>
+        {{ else }}
+        <a href="#path" class="btn btn-primary">See the roadmap</a>
+        <span class="ml-2 text-sm text-mist">The source opens to the public soon.</span>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="order-1 md:order-2 flex items-center justify-center gap-6 md:gap-10">
+      <div class="relative">
+        <div class="blood-moon" aria-hidden="true"></div>
+        {{ partial "enso.html" (dict "class" "relative w-56 sm:w-72 lg:w-[22rem] drop-shadow-[0_0_40px_rgba(10,12,18,.9)]") }}
+      </div>
+      <div class="flex flex-col items-center gap-6">
+        <p class="reveal reveal-3 tategaki display text-3xl sm:text-4xl text-bone/80" lang="ja">
+          浪人<span class="block mt-6 text-base text-mist tracking-[0.5em]" style="font-family: var(--font-sans)">ろうにん</span>
+        </p>
+        <span class="hanko reveal reveal-3" lang="ja" aria-hidden="true">浪<br>人</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- The meaning ---------- */}}
+<section class="mx-auto max-w-6xl px-6 pb-16">
+  <div class="hairline mb-20"></div>
+  <blockquote class="max-w-3xl">
+    <p class="display text-2xl sm:text-3xl leading-snug text-bone/90">
+      A rōnin was a samurai without a master: bound by his own code, free to choose where he served.
+      ronin runs the workloads Nomad runs, under the Apache licence, owned by no vendor.
+    </p>
+  </blockquote>
+</section>
+
+{{/* ---------- Three vows ---------- */}}
+<section id="vows" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+  <span class="tategaki display absolute right-6 top-24 hidden text-sm text-mist/50 lg:block" aria-hidden="true" lang="ja">三つの誓い</span>
+  <h2 class="display text-4xl sm:text-5xl text-bone">Three vows</h2>
+  <p class="mt-4 max-w-xl text-base-content/65">The code ronin keeps. Each one is written into the specification and checked by CI.</p>
+
+  <div class="mt-16 divide-y divide-base-300/70 border-y border-base-300/70">
+    {{ range hugo.Data.vows }}
+    <article class="grid gap-6 py-12 sm:grid-cols-[8rem_1fr] md:grid-cols-[10rem_16rem_1fr] md:gap-10">
+      <div class="flex items-baseline gap-3">
+        <span class="kanji-mark text-7xl md:text-8xl" lang="ja" aria-hidden="true">{{ .kanji }}</span>
+        <span class="text-xs text-mist/70 sm:hidden">{{ .reading }}, {{ .meaning }}</span>
+      </div>
+      <div class="sm:col-start-2 md:col-start-auto">
+        <h3 class="display text-2xl text-bone">{{ .title }}</h3>
+        <p class="mt-2 hidden text-sm text-mist/70 sm:block"><span lang="ja-Latn" class="italic">{{ .reading }}</span>, {{ .meaning }}</p>
+      </div>
+      <p class="max-w-[38rem] text-base-content/75 sm:col-start-2 md:col-start-auto">{{ .body }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+{{/* ---------- Drop-in ---------- */}}
+<section class="relative isolate overflow-hidden py-24">
+  <div class="mist -z-10 opacity-60" aria-hidden="true"><span></span><span></span></div>
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+    <div>
+      <h2 class="display text-4xl sm:text-5xl text-bone">Same ports. Same jobspecs. Same habits.</h2>
+      <div class="prose-ronin mt-6 max-w-[34rem] text-base-content/75">
+        <p>ronin listens on 4646, 4647 and 4648 and honours every <code class="text-gold/90">NOMAD_*</code> variable, flag and config key. Your HCL jobspecs run unchanged and land on equivalent placements.</p>
+        <p>There is one binary. It runs as CLI, server, client or dev agent, just like the tool it replaces.</p>
+      </div>
+      <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 text-sm">
+        <div><dt class="text-mist">Job types</dt><dd class="mt-1 text-bone">service, batch, system, sysbatch</dd></div>
+        <div><dt class="text-mist">Task drivers</dt><dd class="mt-1 text-bone">docker, exec, raw_exec, java, qemu</dd></div>
+        <div><dt class="text-mist">Consensus</dt><dd class="mt-1 text-bone">openraft</dd></div>
+        <div><dt class="text-mist">Web UI</dt><dd class="mt-1 text-bone">server-rendered, htmx</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <div class="mockup-code border border-base-300 bg-base-200/80 text-sm backdrop-blur">
+        <pre data-prefix="#" class="text-mist"><code>the agent you already configured</code></pre>
+        <pre data-prefix="$"><code>ronin agent -config /etc/nomad.d</code></pre>
+        <pre data-prefix=""><code> </code></pre>
+        <pre data-prefix="#" class="text-mist"><code>the tools you already use</code></pre>
+        <pre data-prefix="$"><code>export NOMAD_ADDR=https://ronin.internal:4646</code></pre>
+        <pre data-prefix="$"><code>nomad job run web.nomad.hcl</code></pre>
+        <pre data-prefix="$"><code>terraform apply</code></pre>
+      </div>
+      <figcaption class="mt-4 text-sm text-mist">The target once the client lands in Phase 2. Today the repository holds the foundations.</figcaption>
+    </figure>
+  </div>
+</section>
+
+{{/* ---------- The path ---------- */}}
+<section id="path" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+  <span class="tategaki display absolute right-6 top-24 hidden text-sm text-mist/50 lg:block" aria-hidden="true" lang="ja">道</span>
+  <h2 class="display text-4xl sm:text-5xl text-bone">The path to 1.0</h2>
+  <p class="mt-4 max-w-xl text-base-content/65">Six phases. Each one ends with exit criteria that CI verifies, not a date on a slide.</p>
+
+  <ul class="timeline timeline-vertical timeline-snap-icon timeline-compact mt-16 max-w-3xl">
+    {{ range $i, $p := hugo.Data.path }}
+    <li>
+      {{ if $i }}<hr class="bg-base-300">{{ end }}
+      <div class="timeline-middle">
+        {{ if .current }}
+        <svg viewBox="0 0 200 200" class="size-6 text-shu drop-shadow-[0_0_8px_rgba(200,55,45,.6)]" aria-label="Current phase"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="22" stroke-dasharray="455 48" transform="rotate(-62 100 100)"/></svg>
+        {{ else }}
+        <span class="block size-3 rounded-full border border-mist/50 mx-1.5" aria-hidden="true"></span>
+        {{ end }}
+      </div>
+      <div class="timeline-end mb-12 ml-4">
+        <p class="text-sm {{ if .current }}text-shu{{ else }}text-mist{{ end }}">Phase {{ .phase }}{{ if .current }}, in progress{{ end }}</p>
+        <h3 class="display mt-1 text-2xl {{ if .current }}text-bone{{ else }}text-bone/70{{ end }}">{{ .name }}</h3>
+        <p class="mt-2 max-w-[36rem] {{ if .current }}text-base-content/80{{ else }}text-base-content/55{{ end }}">{{ .body }}</p>
+      </div>
+      {{ if lt (add $i 1) (len hugo.Data.path) }}<hr class="bg-base-300">{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+
+{{/* ---------- Clean room ---------- */}}
+<section class="mx-auto max-w-6xl px-6 pb-32 pt-8">
+  <div class="hairline mb-24"></div>
+  <div class="grid gap-12 md:grid-cols-[1fr_1.4fr]">
+    <h2 class="display text-4xl text-bone">Built with clean hands</h2>
+    <div class="prose-ronin max-w-[38rem] text-base-content/75">
+      <p>Nomad’s source is under the Business Source License, so ronin never reads it. A protocol team writes down observable behaviour from the public documentation and from the release binary run as a black box. The implementation team builds only from those documents.</p>
+      <p>The process was reviewed and signed off before the first line of compatible code. Everything ronin ships is Apache-2.0.</p>
+      {{ if site.Params.repoPublic }}
+      <p class="pt-4">
+        <a class="link link-hover text-gold" href="{{ site.Params.repo }}/blob/main/docs/spec/02-clean-room.md">Read the clean-room rules</a>
+      </p>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ end }}

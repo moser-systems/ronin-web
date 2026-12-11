@@ -1,0 +1,16 @@
+{{/* The ronin mark, drawn as a single brush stroke. Geometry from origin/ronin-mark.svg. */}}
+<svg viewBox="0 0 200 200" class="{{ .class }}" role="img" aria-label="The ronin ensō">
+  <defs>
+    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    </filter>
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <circle class="enso-glow" cx="100" cy="100" r="80" fill="none" stroke="#c8372d" stroke-opacity=".55"
+          stroke-width="14" stroke-dasharray="455 48" transform="rotate(-62 100 100)" filter="url(#halo)"/>
+  <circle class="enso-stroke" cx="100" cy="100" r="80" fill="none" stroke="#e8e6e1" stroke-width="12"
+          stroke-linecap="butt" transform="rotate(-62 100 100)" filter="url(#brush)"/>
+</svg>
